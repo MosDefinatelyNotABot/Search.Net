@@ -7,6 +7,7 @@
   <Folder Name="/Search.Net.Dataabse/">
     <Project Path="Search.Net.Dataabse/Search.Net.Database.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" />
   </Folder>
-  <Project Path="Search.Net.Application/Search.Net.Application.csproj" />
+  <Project Path="Search.Net.API/Search.Net.API.csproj" />
   <Project Path="Search.Net.Models/Search.Net.Models.csproj" />
+  <Project Path="Search.Net.Web/Search.Net.Web.csproj" />
 </Solution>

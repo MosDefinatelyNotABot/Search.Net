@@ -1,0 +1,11 @@
+@Search.Net.API_HostAddress = http://localhost:5012
+
+GET {{Search.Net.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Search.Net.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

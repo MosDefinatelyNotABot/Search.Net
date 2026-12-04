@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Search.Net.Models.Models;
 
-namespace Search.Net.Application.Endpoints;
+namespace Search.Net.API.Endpoints;
 
 public static class SaleEndpoints
 {

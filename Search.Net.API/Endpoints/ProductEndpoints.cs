@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Search.Net.API.Services.Search;
 using Search.Net.Models.Models;
 
-namespace Search.Net.Application.Endpoints;
+namespace Search.Net.API.Endpoints;
 
 public static class ProductEndpoints
 {
@@ -11,6 +12,36 @@ public static class ProductEndpoints
 
         group.MapGet("/", async (SearchNetDatabaseContext db) =>
             await db.Products.AsNoTracking().ToListAsync());
+
+        group.MapGet("/search", async (
+            ProductSearchService searchService,
+            CancellationToken cancellationToken,
+            string? searchQuery = null,
+            string? productType = null,
+            string? size = null,
+            string? colour = null,
+            decimal? minPrice = null,
+            decimal? maxPrice = null,
+            int page = 1,
+            int pageSize = 20,
+            string? sortBy = null,
+            bool isDescending = false) =>
+        {
+            var parameters = new ProductSearchParamters
+            {
+                SearchQuery = searchQuery,
+                ProductType = productType,
+                Size = size,
+                Colour = colour,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                Page = page,
+                PageSize = pageSize,
+                Sort = (sortBy, isDescending)
+            };
+
+            return Results.Ok(await searchService.SearchAsync(parameters, cancellationToken));
+        });
 
         group.MapGet("/{id:int}", async (int id, SearchNetDatabaseContext db) =>
             await db.Products.AsNoTracking().FirstOrDefaultAsync(p => p.ProductId == id) is { } product

@@ -1,0 +1,79 @@
+<div class="filters-grid">
+    <div class="filter-field">
+        <BbLabel For="filter-product-type">Product Type</BbLabel>
+        <BbInput Id="filter-product-type"
+                 Placeholder="e.g. Bikes"
+                 @bind-Value="Filters.ProductType" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-size">Size</BbLabel>
+        <BbInput Id="filter-size"
+                 Placeholder="e.g. M, 42"
+                 @bind-Value="Filters.Size" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-colour">Colour</BbLabel>
+        <BbInput Id="filter-colour"
+                 Placeholder="e.g. Black"
+                 @bind-Value="Filters.Colour" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-price">Min Price</BbLabel>
+        <BbInput Id="filter-min-price"
+                 Type="InputType.Number"
+                 Placeholder="0.00"
+                 @bind-Value="Filters.MinPriceText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-price">Max Price</BbLabel>
+        <BbInput Id="filter-max-price"
+                 Type="InputType.Number"
+                 Placeholder="9999.99"
+                 @bind-Value="Filters.MaxPriceText" />
+    </div>
+</div>
+<div class="filter-actions">
+    <BbButton Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="HandleClear">
+        Clear
+    </BbButton>
+    <BbButton Variant="ButtonVariant.Secondary" Size="ButtonSize.Small" OnClick="HandleApply">
+        Apply Filters
+    </BbButton>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ProductFilterValues Filters { get; set; } = new();
+
+    [Parameter]
+    public EventCallback OnApply { get; set; }
+
+    [Parameter]
+    public EventCallback OnClear { get; set; }
+
+    private Task HandleApply() => OnApply.InvokeAsync();
+
+    private async Task HandleClear()
+    {
+        Filters.Clear();
+        await OnClear.InvokeAsync();
+    }
+
+    public sealed class ProductFilterValues
+    {
+        public string? ProductType { get; set; }
+        public string? Size { get; set; }
+        public string? Colour { get; set; }
+        public string? MinPriceText { get; set; }
+        public string? MaxPriceText { get; set; }
+
+        public void Clear()
+        {
+            ProductType = null;
+            Size = null;
+            Colour = null;
+            MinPriceText = null;
+            MaxPriceText = null;
+        }
+    }
+}

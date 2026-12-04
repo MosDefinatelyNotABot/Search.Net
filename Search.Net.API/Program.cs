@@ -1,13 +1,17 @@
 using Microsoft.EntityFrameworkCore;
-using Search.Net.Application.Endpoints;
+using Search.Net.API.Endpoints;
+using Search.Net.API.Extensions;
+using Search.Net.API.Services.Search;
 using Search.Net.Models.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddTelemetry();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 builder.Services.AddDbContext<SearchNetDatabaseContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("SearchNetDatabase")));
+builder.Services.AddScoped<ProductSearchService>();
 
 var app = builder.Build();
 

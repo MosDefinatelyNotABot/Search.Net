@@ -1,0 +1,19 @@
+﻿@inherits LayoutComponentBase
+
+<div class="layout-root text-foreground">
+    <div class="dark-mode-toggle">
+        <BbDarkModeToggle @rendermode="InteractiveServer"
+                          Variant="ButtonVariant.Outline"
+                          Size="ButtonSize.Icon" />
+    </div>
+
+    <main class="layout-main">
+        @Body
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
