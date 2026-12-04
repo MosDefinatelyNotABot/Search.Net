@@ -1,0 +1,4 @@
+https://www.kaggle.com/datasets/ruchi798/shopping-cart-database?resource=download
+
+License:
+Attribution 4.0 International (CC BY 4.0)
