@@ -1,2 +1,12 @@
 <Solution>
+  <Folder Name="/Search.Net.Aspire/">
+    <File Path="Search.Net.Aspire/apphost.cs" />
+    <File Path="Search.Net.Aspire/apphost.run.json" />
+    <File Path="Search.Net.Aspire/aspire.config.json" />
+  </Folder>
+  <Folder Name="/Search.Net.Dataabse/">
+    <Project Path="Search.Net.Dataabse/Search.Net.Database.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" />
+  </Folder>
+  <Project Path="Search.Net.Application/Search.Net.Application.csproj" />
+  <Project Path="Search.Net.Models/Search.Net.Models.csproj" />
 </Solution>

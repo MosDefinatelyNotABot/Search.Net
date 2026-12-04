@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
+  </ItemGroup>
+
+  <Target Name="ScaffoldModels" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_DacpacPath>../Search.Net.Dataabse/bin/$(Configuration)/Search.Net.Database.dacpac</_DacpacPath>
+      <_DacpacPath Condition="!Exists('$(_DacpacPath)')">../Search.Net.Dataabse/bin/Debug/Search.Net.Database.dacpac</_DacpacPath>
+    </PropertyGroup>
+    <Exec Command="efcpt &quot;$(_DacpacPath)&quot; mssql --no-readme" WorkingDirectory="$(MSBuildProjectDirectory)" Condition="Exists('$(_DacpacPath)')" />
+    <ItemGroup>
+      <Compile Remove="Models/**/*.cs" />
+      <Compile Include="Models/**/*.cs" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Search.Net.Dataabse\Search.Net.Database.sqlproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

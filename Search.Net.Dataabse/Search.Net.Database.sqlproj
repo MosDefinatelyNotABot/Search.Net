@@ -7,4 +7,11 @@
     <ModelCollation>1033, CI</ModelCollation>
     <ProjectGuid>F6A618F7-E358-43EB-96AD-8F024FDF2D27</ProjectGuid>
   </PropertyGroup>
+  <ItemGroup>
+    <PostDeploy Include="postdeploy.sql" />
+  </ItemGroup>
+  <Target Name="SqlFluffLint" BeforeTargets="BeforeBuild">
+    <Exec Command="sqlfluff fix ." WorkingDirectory="$(MSBuildProjectDirectory)" IgnoreExitCode="true" />
+    <Exec Command="sqlfluff lint ." WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
 </Project>
