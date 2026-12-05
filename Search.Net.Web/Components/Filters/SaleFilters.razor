@@ -1,0 +1,66 @@
+<div class="filters-grid">
+    <div class="filter-field">
+        <BbLabel For="filter-order-id">Order ID</BbLabel>
+        <BbInput Id="filter-order-id"
+                 Type="InputType.Number"
+                 Placeholder="e.g. 1"
+                 @bind-Value="OrderIdText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-product-id">Product ID</BbLabel>
+        <BbInput Id="filter-product-id"
+                 Type="InputType.Number"
+                 Placeholder="e.g. 1"
+                 @bind-Value="ProductIdText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-ppu">Min Unit Price</BbLabel>
+        <BbInput Id="filter-min-ppu"
+                 Type="InputType.Number"
+                 Placeholder="0.00"
+                 @bind-Value="MinPricePerUnitText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-ppu">Max Unit Price</BbLabel>
+        <BbInput Id="filter-max-ppu"
+                 Type="InputType.Number"
+                 Placeholder="9999.99"
+                 @bind-Value="MaxPricePerUnitText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-qty">Min Quantity</BbLabel>
+        <BbInput Id="filter-min-qty"
+                 Type="InputType.Number"
+                 Placeholder="1"
+                 @bind-Value="MinQuantityText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-qty">Max Quantity</BbLabel>
+        <BbInput Id="filter-max-qty"
+                 Type="InputType.Number"
+                 Placeholder="100"
+                 @bind-Value="MaxQuantityText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-total">Min Total Price</BbLabel>
+        <BbInput Id="filter-min-total"
+                 Type="InputType.Number"
+                 Placeholder="0.00"
+                 @bind-Value="MinTotalPriceText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-total">Max Total Price</BbLabel>
+        <BbInput Id="filter-max-total"
+                 Type="InputType.Number"
+                 Placeholder="99999.99"
+                 @bind-Value="MaxTotalPriceText" />
+    </div>
+</div>
+<div class="filter-actions">
+    <BbButton Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="HandleClear">
+        Clear
+    </BbButton>
+    <BbButton Variant="ButtonVariant.Secondary" Size="ButtonSize.Small" OnClick="HandleApply">
+        Apply Filters
+    </BbButton>
+</div>

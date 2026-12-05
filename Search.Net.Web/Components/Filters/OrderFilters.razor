@@ -1,0 +1,51 @@
+<div class="filters-grid">
+    <div class="filter-field">
+        <BbLabel For="filter-customer-id">Customer ID</BbLabel>
+        <BbInput Id="filter-customer-id"
+                 Type="InputType.Number"
+                 Placeholder="e.g. 1"
+                 @bind-Value="CustomerIdText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-payment">Min Payment</BbLabel>
+        <BbInput Id="filter-min-payment"
+                 Type="InputType.Number"
+                 Placeholder="0.00"
+                 @bind-Value="MinPaymentText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-payment">Max Payment</BbLabel>
+        <BbInput Id="filter-max-payment"
+                 Type="InputType.Number"
+                 Placeholder="9999.99"
+                 @bind-Value="MaxPaymentText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-order-date-from">Order Date From</BbLabel>
+        <BbDateInput Id="filter-order-date-from"
+                     @bind-Value="OrderDateFrom" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-order-date-to">Order Date To</BbLabel>
+        <BbDateInput Id="filter-order-date-to"
+                     @bind-Value="OrderDateTo" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-delivery-date-from">Delivery Date From</BbLabel>
+        <BbDateInput Id="filter-delivery-date-from"
+                     @bind-Value="DeliveryDateFrom" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-delivery-date-to">Delivery Date To</BbLabel>
+        <BbDateInput Id="filter-delivery-date-to"
+                     @bind-Value="DeliveryDateTo" />
+    </div>
+</div>
+<div class="filter-actions">
+    <BbButton Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="HandleClear">
+        Clear
+    </BbButton>
+    <BbButton Variant="ButtonVariant.Secondary" Size="ButtonSize.Small" OnClick="HandleApply">
+        Apply Filters
+    </BbButton>
+</div>

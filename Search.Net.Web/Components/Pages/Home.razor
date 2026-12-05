@@ -1,16 +1,12 @@
 ﻿@page "/"
 @rendermode InteractiveServer
-@using System.Globalization
-@using Microsoft.AspNetCore.WebUtilities
-@using Search.Net.Models.Models
-@inject IHttpClientFactory HttpClientFactory
 
 <PageTitle>Search.Net</PageTitle>
 
 <div class="home-page">
     <div class="search-container">
         <div class="tabs-wrapper">
-            <BbTabs @bind-Value="selectedTable" Class="w-fit">
+            <BbTabs @bind-Value="selectedTable" @bind-Value:after="HandleSearch" Class="w-fit">
                 <BbTabsList Class="w-fit">
                     @foreach (var table in tables)
                     {
@@ -36,15 +32,28 @@
                 <BbAccordionItem Value="search-filters">
                     <BbAccordionTrigger>Search Filters</BbAccordionTrigger>
                     <BbAccordionContent>
-                        @if (selectedTable == "Products")
+                        @switch (selectedTable)
                         {
-                            <ProductFilters Filters="productFilters"
-                                            OnApply="HandleSearch"
-                                            OnClear="HandleSearch" />
-                        }
-                        else
-                        {
-                            <p class="filter-placeholder">Filters for @selectedTable are not wired yet.</p>
+                            case "Customers":
+                                <CustomerFilters Filters="customerFilters"
+                                                 OnApply="HandleSearch"
+                                                 OnClear="HandleSearch" />
+                                break;
+                            case "Orders":
+                                <OrderFilters Filters="orderFilters"
+                                              OnApply="HandleSearch"
+                                              OnClear="HandleSearch" />
+                                break;
+                            case "Products":
+                                <ProductFilters Filters="productFilters"
+                                                OnApply="HandleSearch"
+                                                OnClear="HandleSearch" />
+                                break;
+                            case "Sales":
+                                <SaleFilters Filters="saleFilters"
+                                             OnApply="HandleSearch"
+                                             OnClear="HandleSearch" />
+                                break;
                         }
                     </BbAccordionContent>
                 </BbAccordionItem>
@@ -53,11 +62,11 @@
                     <BbAccordionContent>
                         <div class="search-toggles">
                             <div class="toggle-item">
-                                <BbSwitch Id="full-text-search" @bind-Checked="useFullTextSearch" />
+                                <BbSwitch Id="full-text-search" @bind-Checked="searchFeatures.FullTextSearch" @bind-Checked:after="HandleSearch" />
                                 <BbLabel For="full-text-search">Full Text Search</BbLabel>
                             </div>
                             <div class="toggle-item">
-                                <BbSwitch Id="vector-search" @bind-Checked="useVectorSearch" />
+                                <BbSwitch Id="vector-search" @bind-Checked="searchFeatures.VectorSearch" @bind-Checked:after="HandleSearch" />
                                 <BbLabel For="vector-search">Vector Search</BbLabel>
                             </div>
                         </div>
@@ -72,160 +81,88 @@
         }
 
         <div class="datagrid-wrapper">
-            @if (selectedTable == "Products")
+            @switch (selectedTable)
             {
-                <BbDataGrid TData="Product"
-                            @ref="productGrid"
-                            ItemsProvider="LoadProductsAsync"
-                            Striped="true"
-                            ShowPagination="true"
-                            InitialPageSize="10"
-                            PageSizes="[10, 20, 50]"
-                            AriaLabel="Products search results">
-                    <Columns>
-                        <BbDataGridPropertyColumn TData="Product" TProp="int" Property="x => x.ProductId" Title="ID" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="string" Property="x => x.ProductName" Title="Name" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="string" Property="x => x.ProductType" Title="Type" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="string" Property="x => x.Size" Title="Size" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="string" Property="x => x.Colour" Title="Colour" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="decimal" Property="x => x.Price" Title="Price" Format="C" Sortable="true" />
-                        <BbDataGridPropertyColumn TData="Product" TProp="int" Property="x => x.Quantity" Title="Qty" Sortable="true" />
-                    </Columns>
-                </BbDataGrid>
-            }
-            else
-            {
-                <BbDataGrid TData="SearchResultItem"
-                            Items="FilteredMockItems"
-                            Striped="true"
-                            ShowPagination="true"
-                            InitialPageSize="5"
-                            AriaLabel="Search results">
-                    <Columns>
-                        <BbDataGridPropertyColumn TData="SearchResultItem" TProp="int" Property="x => x.Id" Title="ID" />
-                        <BbDataGridPropertyColumn TData="SearchResultItem" TProp="string" Property="x => x.Name" Title="Name" />
-                        <BbDataGridPropertyColumn TData="SearchResultItem" TProp="string" Property="x => x.Details" Title="Details" />
-                        <BbDataGridPropertyColumn TData="SearchResultItem" TProp="string" Property="x => x.Score" Title="Score" />
-                    </Columns>
-                </BbDataGrid>
+                case "Customers":
+                    <BbDataGrid TData="Customer"
+                                @ref="customerGrid"
+                                ItemsProvider="LoadCustomersAsync"
+                                Striped="true"
+                                ShowPagination="true"
+                                InitialPageSize="10"
+                                PageSizes="[10, 20, 50]"
+                                AriaLabel="Customers search results">
+                        <Columns>
+                            <BbDataGridPropertyColumn TData="Customer" TProp="int" Id="@nameof(Customer.CustomerId)" Property="x => x.CustomerId" Title="ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.CustomerName)" Property="x => x.CustomerName" Title="Name" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.Gender)" Property="x => x.Gender" Title="Gender" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="int" Id="@nameof(Customer.Age)" Property="x => x.Age" Title="Age" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.City)" Property="x => x.City" Title="City" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.State)" Property="x => x.State" Title="State" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.Country)" Property="x => x.Country" Title="Country" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Customer" TProp="string" Id="@nameof(Customer.ZipCode)" Property="x => x.ZipCode" Title="Zip Code" Sortable="true" />
+                        </Columns>
+                    </BbDataGrid>
+                    break;
+                case "Orders":
+                    <BbDataGrid TData="Order"
+                                @ref="orderGrid"
+                                ItemsProvider="LoadOrdersAsync"
+                                Striped="true"
+                                ShowPagination="true"
+                                InitialPageSize="10"
+                                PageSizes="[10, 20, 50]"
+                                AriaLabel="Orders search results">
+                        <Columns>
+                            <BbDataGridPropertyColumn TData="Order" TProp="int" Id="@nameof(Order.OrderId)" Property="x => x.OrderId" Title="Order ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Order" TProp="int" Id="@nameof(Order.CustomerId)" Property="x => x.CustomerId" Title="Customer ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Order" TProp="decimal" Id="@nameof(Order.Payment)" Property="x => x.Payment" Title="Payment" Format="C" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Order" TProp="DateOnly" Id="@nameof(Order.OrderDate)" Property="x => x.OrderDate" Title="Order Date" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Order" TProp="DateOnly" Id="@nameof(Order.DeliveryDate)" Property="x => x.DeliveryDate" Title="Delivery Date" Sortable="true" />
+                        </Columns>
+                    </BbDataGrid>
+                    break;
+                case "Products":
+                    <BbDataGrid TData="Product"
+                                @ref="productGrid"
+                                ItemsProvider="LoadProductsAsync"
+                                Striped="true"
+                                ShowPagination="true"
+                                InitialPageSize="10"
+                                PageSizes="[10, 20, 50]"
+                                AriaLabel="Products search results">
+                        <Columns>
+                            <BbDataGridPropertyColumn TData="Product" TProp="int" Id="@nameof(Product.ProductId)" Property="x => x.ProductId" Title="ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="string" Id="@nameof(Product.ProductName)" Property="x => x.ProductName" Title="Name" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="string" Id="@nameof(Product.ProductType)" Property="x => x.ProductType" Title="Type" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="string" Id="@nameof(Product.Size)" Property="x => x.Size" Title="Size" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="string" Id="@nameof(Product.Colour)" Property="x => x.Colour" Title="Colour" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="decimal" Id="@nameof(Product.Price)" Property="x => x.Price" Title="Price" Format="C" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Product" TProp="int" Id="@nameof(Product.Quantity)" Property="x => x.Quantity" Title="Qty" Sortable="true" />
+                        </Columns>
+                    </BbDataGrid>
+                    break;
+                case "Sales":
+                    <BbDataGrid TData="Sale"
+                                @ref="saleGrid"
+                                ItemsProvider="LoadSalesAsync"
+                                Striped="true"
+                                ShowPagination="true"
+                                InitialPageSize="10"
+                                PageSizes="[10, 20, 50]"
+                                AriaLabel="Sales search results">
+                        <Columns>
+                            <BbDataGridPropertyColumn TData="Sale" TProp="int" Id="@nameof(Sale.OrderId)" Property="x => x.OrderId" Title="Order ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Sale" TProp="int" Id="@nameof(Sale.ProductId)" Property="x => x.ProductId" Title="Product ID" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Sale" TProp="decimal" Id="@nameof(Sale.PricePerUnit)" Property="x => x.PricePerUnit" Title="Unit Price" Format="C" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Sale" TProp="int" Id="@nameof(Sale.Quantity)" Property="x => x.Quantity" Title="Quantity" Sortable="true" />
+                            <BbDataGridPropertyColumn TData="Sale" TProp="decimal" Id="@nameof(Sale.TotalPrice)" Property="x => x.TotalPrice" Title="Total Price" Format="C" Sortable="true" />
+                        </Columns>
+                    </BbDataGrid>
+                    break;
             }
         </div>
     </div>
 </div>
 
 <BbPortalHost />
-
-@code {
-    private static readonly string[] tables = ["Customers", "Orders", "Products", "Sales"];
-
-    private string selectedTable = "Products";
-    private string? searchQuery;
-    private bool useFullTextSearch = true;
-    private bool useVectorSearch;
-    private string? errorMessage;
-
-    private readonly ProductFilters.ProductFilterValues productFilters = new();
-
-    private BbDataGrid<Product>? productGrid;
-
-    private IEnumerable<SearchResultItem> FilteredMockItems => [];
-
-    private async Task HandleSearch()
-    {
-        errorMessage = null;
-        if (selectedTable == "Products" && productGrid is not null)
-        {
-            await productGrid.RefreshDataAsync();
-        }
-    }
-
-    private async ValueTask<BlazorBlueprint.Primitives.DataGrid.DataGridResult<Product>> LoadProductsAsync(
-        BlazorBlueprint.Primitives.DataGrid.DataGridRequest request)
-    {
-        errorMessage = null;
-        var pageSize = request.Count is > 0 ? request.Count.Value : 10;
-        var page = (request.StartIndex / pageSize) + 1;
-
-        var query = new Dictionary<string, string?>
-        {
-            ["page"] = page.ToString(CultureInfo.InvariantCulture),
-            ["pageSize"] = pageSize.ToString(CultureInfo.InvariantCulture),
-        };
-
-        if (!string.IsNullOrWhiteSpace(searchQuery))
-        {
-            query["searchQuery"] = searchQuery.Trim();
-        }
-        if (!string.IsNullOrWhiteSpace(productFilters.ProductType))
-        {
-            query["productType"] = productFilters.ProductType.Trim();
-        }
-        if (!string.IsNullOrWhiteSpace(productFilters.Size))
-        {
-            query["size"] = productFilters.Size.Trim();
-        }
-        if (!string.IsNullOrWhiteSpace(productFilters.Colour))
-        {
-            query["colour"] = productFilters.Colour.Trim();
-        }
-        if (decimal.TryParse(productFilters.MinPriceText, NumberStyles.Number, CultureInfo.InvariantCulture, out var minPrice))
-        {
-            query["minPrice"] = minPrice.ToString(CultureInfo.InvariantCulture);
-        }
-        if (decimal.TryParse(productFilters.MaxPriceText, NumberStyles.Number, CultureInfo.InvariantCulture, out var maxPrice))
-        {
-            query["maxPrice"] = maxPrice.ToString(CultureInfo.InvariantCulture);
-        }
-
-        var sort = request.SortDefinitions?.FirstOrDefault();
-        if (sort is not null && !string.IsNullOrWhiteSpace(sort.ColumnId))
-        {
-            query["sortBy"] = MapSortColumn(sort.ColumnId);
-            query["isDescending"] = (sort.Direction == SortDirection.Descending).ToString();
-        }
-
-        try
-        {
-            var client = HttpClientFactory.CreateClient("api");
-            var url = QueryHelpers.AddQueryString("/api/products/search", query);
-            var response = await client.GetFromJsonAsync<PaginatedProductResponse>(url, request.CancellationToken);
-
-            return response is null
-                ? new BlazorBlueprint.Primitives.DataGrid.DataGridResult<Product> { Items = [], TotalItemCount = 0 }
-                : new BlazorBlueprint.Primitives.DataGrid.DataGridResult<Product> { Items = response.Items, TotalItemCount = response.TotalCount };
-        }
-        catch (OperationCanceledException)
-        {
-            return new BlazorBlueprint.Primitives.DataGrid.DataGridResult<Product> { Items = [], TotalItemCount = 0 };
-        }
-        catch (Exception ex)
-        {
-            errorMessage = $"Failed to load products: {ex.Message}";
-            await InvokeAsync(StateHasChanged);
-            return new BlazorBlueprint.Primitives.DataGrid.DataGridResult<Product> { Items = [], TotalItemCount = 0 };
-        }
-    }
-
-    private static string MapSortColumn(string columnId) => columnId switch
-    {
-        "ID" or "ProductId" => "productId",
-        "Name" or "ProductName" => "productName",
-        "Type" or "ProductType" => "productType",
-        "Size" => "size",
-        "Colour" => "colour",
-        "Price" => "price",
-        "Qty" or "Quantity" => "quantity",
-        _ => columnId,
-    };
-
-    private sealed record PaginatedProductResponse(
-        List<Product> Items,
-        int Page,
-        int PageSize,
-        int TotalCount,
-        int TotalPages,
-        bool HasPreviousPage,
-        bool HasNextPage);
-
-    public sealed record SearchResultItem(int Id, string Table, string Name, string Details, string Score);
-}

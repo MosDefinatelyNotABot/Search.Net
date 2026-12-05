@@ -7,15 +7,16 @@ namespace Search.Net.API.Services.Search;
 
 public record ProductSearchParamters : ISearchParameters<Product>
 {
-    public string? SearchQuery { get; init; }
-    public string? ProductType { get; init; }
-    public string? Size { get; init; }
-    public string? Colour { get; init; }
-    public decimal? MinPrice { get; init; }
-    public decimal? MaxPrice { get; init; }
-    public int Page { get; init; } = 1;
-    public int PageSize { get; init; } = 20;
-    public (string? SortBy, bool IsDescending) Sort { get; init; }
+    public string? SearchQuery { get; set; }
+    public (bool FullTextSearch, bool VectorSearch) SearchFeatures { get; set; }
+    public string? ProductType { get; set; }
+    public string? Size { get; set; }
+    public string? Colour { get; set; }
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }
+    public int Page { get; set; } = 1;
+    public int PageSize { get; set; } = 20;
+    public (string? SortBy, bool IsDescending) Sort { get; set; }
 
     public IEnumerable<Expression<Func<Product, bool>>>? SearchCriteria =>
         new (bool Enabled, Expression<Func<Product, bool>> Predicate)[]

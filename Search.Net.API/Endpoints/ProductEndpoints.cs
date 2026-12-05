@@ -13,6 +13,27 @@ public static class ProductEndpoints
         group.MapGet("/", async (SearchNetDatabaseContext db) =>
             await db.Products.AsNoTracking().ToListAsync());
 
+        group.MapGet("/types", async (SearchNetDatabaseContext db, CancellationToken cancellationToken) =>
+            await db.Products.AsNoTracking()
+                .Select(p => p.ProductType)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync(cancellationToken));
+
+        group.MapGet("/sizes", async (SearchNetDatabaseContext db, CancellationToken cancellationToken) =>
+            await db.Products.AsNoTracking()
+                .Select(p => p.Size)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync(cancellationToken));
+
+        group.MapGet("/colours", async (SearchNetDatabaseContext db, CancellationToken cancellationToken) =>
+            await db.Products.AsNoTracking()
+                .Select(p => p.Colour)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync(cancellationToken));
+
         group.MapGet("/search", async (
             ProductSearchService searchService,
             CancellationToken cancellationToken,
@@ -25,7 +46,9 @@ public static class ProductEndpoints
             int page = 1,
             int pageSize = 20,
             string? sortBy = null,
-            bool isDescending = false) =>
+            bool isDescending = false,
+            bool fullTextSearch = false,
+            bool vectorSearch = false) =>
         {
             var parameters = new ProductSearchParamters
             {
@@ -37,7 +60,8 @@ public static class ProductEndpoints
                 MaxPrice = maxPrice,
                 Page = page,
                 PageSize = pageSize,
-                Sort = (sortBy, isDescending)
+                Sort = (sortBy, isDescending),
+                SearchFeatures = (fullTextSearch, vectorSearch)
             };
 
             return Results.Ok(await searchService.SearchAsync(parameters, cancellationToken));

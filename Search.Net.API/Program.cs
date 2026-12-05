@@ -11,7 +11,10 @@ builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 builder.Services.AddDbContext<SearchNetDatabaseContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("SearchNetDatabase")));
+builder.Services.AddScoped<CustomerSearchService>();
+builder.Services.AddScoped<OrderSearchService>();
 builder.Services.AddScoped<ProductSearchService>();
+builder.Services.AddScoped<SaleSearchService>();
 
 var app = builder.Build();
 

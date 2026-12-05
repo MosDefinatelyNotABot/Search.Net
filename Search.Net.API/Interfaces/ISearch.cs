@@ -31,6 +31,7 @@ public interface ISearchParameters<T>
 {
     IEnumerable<Expression<Func<T, bool>>>? SearchCriteria { get; }
     string? SearchQuery { get; }
+    (bool FullTextSearch, bool VectorSearch) SearchFeatures { get; }
     int Page { get; }
     int PageSize { get; }
     (string? SortBy, bool IsDescending) Sort { get; }

@@ -1,0 +1,60 @@
+<div class="filters-grid">
+    <div class="filter-field">
+        <BbLabel For="filter-gender">Gender</BbLabel>
+        <BbSelect TValue="string"
+                  Options="genderOptions"
+                  Placeholder="All genders"
+                  @bind-Value="Filters.Gender"
+                  Class="w-full" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-min-age">Min Age</BbLabel>
+        <BbInput Id="filter-min-age"
+                 Type="InputType.Number"
+                 Placeholder="18"
+                 @bind-Value="MinAgeText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-max-age">Max Age</BbLabel>
+        <BbInput Id="filter-max-age"
+                 Type="InputType.Number"
+                 Placeholder="99"
+                 @bind-Value="MaxAgeText" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-city">City</BbLabel>
+        <BbInput Id="filter-city"
+                 Placeholder="e.g. Seattle"
+                 @bind-Value="Filters.City" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-state">State</BbLabel>
+        <BbSelect TValue="string"
+                  Options="stateOptions"
+                  Placeholder="All states"
+                  @bind-Value="Filters.State"
+                  Class="w-full" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-country">Country</BbLabel>
+        <BbSelect TValue="string"
+                  Options="countryOptions"
+                  Placeholder="All countries"
+                  @bind-Value="Filters.Country"
+                  Class="w-full" />
+    </div>
+    <div class="filter-field">
+        <BbLabel For="filter-zip">Zip Code</BbLabel>
+        <BbInput Id="filter-zip"
+                 Placeholder="e.g. 98101"
+                 @bind-Value="Filters.ZipCode" />
+    </div>
+</div>
+<div class="filter-actions">
+    <BbButton Variant="ButtonVariant.Outline" Size="ButtonSize.Small" OnClick="HandleClear">
+        Clear
+    </BbButton>
+    <BbButton Variant="ButtonVariant.Secondary" Size="ButtonSize.Small" OnClick="HandleApply">
+        Apply Filters
+    </BbButton>
+</div>

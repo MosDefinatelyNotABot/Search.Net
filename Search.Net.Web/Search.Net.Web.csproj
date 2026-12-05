@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Search.Net.API\Search.Net.API.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Search.Net.API\Search.Net.API.csproj" />
     <ProjectReference Include="..\Search.Net.Models\Search.Net.Models.csproj" />
   </ItemGroup>
 
